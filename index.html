@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Windfall Press — Dept. of Quiet Complaints | Original Typography &amp; Illustration</title>
+  <meta name="description" content="Windfall Press is an independent typography and illustration studio crafting deadpan literary, office, and fauna dry goods. Prints, apparel, and everyday ceramics." />
+  <meta property="og:title" content="Windfall Press — Dept. of Quiet Complaints" />
+  <meta property="og:description" content="Dry goods for people who have read too many emails and not enough books." />
+  <meta property="og:image" content="assets/windfall_banner.png" />
+  <link rel="icon" type="image/png" href="assets/windfall_avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F1EDE2;
+      --paper-light: #F7F4EC;
+      --ink: #14161A;
+      --plate: #15171B;
+      --ink-muted: #525660;
+      --ink-soft: #9CA1AD;
+      --stamp: #C2382B;
+      --rule: rgba(20, 22, 26, 0.14);
+      --rule-dark: rgba(241, 237, 226, 0.12);
+      --grid-light: rgba(20, 22, 26, 0.055);
+      --grid-dark: rgba(241, 237, 226, 0.045);
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, var(--grid-light) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-light) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Bureau Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(241, 237, 226, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark img {
+      width: 34px;
+      height: 34px;
+      border-radius: 3px;
+      border: 1px solid var(--rule);
+      display: block;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .brand-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: -2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-links a {
+      color: var(--ink-muted);
+      transition: color 0.16s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink);
+      color: var(--paper) !important;
+      padding: 7px 14px;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .nav-cta:hover { background: var(--stamp); }
+
+    /* Two-Tone Swiss Manifest Hero */
+    .hero-wrap {
+      max-width: 1240px;
+      margin: 28px auto 0;
+      padding: 0 24px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      border: 1.5px solid var(--ink);
+      background: var(--paper-light);
+      box-shadow: 0 14px 36px rgba(20, 22, 26, 0.08);
+      overflow: hidden;
+    }
+    .hero-left {
+      background-color: var(--ink);
+      background-image:
+        linear-gradient(to right, var(--grid-dark) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-dark) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--paper);
+      padding: 52px 48px 48px;
+      position: relative;
+      border-right: 4px solid var(--stamp);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #B9BDC8;
+      text-transform: uppercase;
+    }
+    .hero-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--stamp);
+      flex-shrink: 0;
+    }
+    .hero-title-row {
+      position: relative;
+      margin-top: 18px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(46px, 5.4vw, 72px);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--paper);
+    }
+    .stamp-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 5px 12px;
+      border: 2px solid var(--stamp);
+      color: #E45A4C;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: rotate(-2.5deg);
+    }
+    .hero-lead {
+      border-left: 2px solid rgba(241, 237, 226, 0.28);
+      padding-left: 18px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #D9D5CA;
+      max-width: 460px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border-radius: 2px;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--paper);
+    }
+    .btn-primary:hover {
+      background: #FFFFFF;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--paper);
+      border: 1px solid rgba(241, 237, 226, 0.34);
+    }
+    .btn-ghost:hover {
+      border-color: var(--paper);
+      background: rgba(241, 237, 226, 0.07);
+    }
+
+    /* Right Daily Manifest Panel */
+    .hero-right {
+      background: var(--paper-light);
+      padding: 40px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .manifest-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .manifest-ref { color: var(--stamp); font-weight: 600; }
+    .manifest-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+    }
+    .manifest-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .chk {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .chk.done {
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .struck {
+      color: var(--stamp);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+    .manifest-meta {
+      border-top: 1px solid var(--rule);
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .manifest-meta strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    /* Section Container */
+    .section {
+      max-width: 1240px;
+      margin: 64px auto 0;
+      padding: 0 24px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 28px;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stamp);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    /* Filter Bar */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 13px;
+      background: var(--paper-light);
+      color: var(--ink-muted);
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* Catalog Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--paper-light);
+      border: 1px solid rgba(20, 22, 26, 0.22);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+      box-shadow: 0 12px 28px rgba(20, 22, 26, 0.10);
+    }
+    .card-plate {
+      background: var(--plate);
+      aspect-ratio: 5 / 6;
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid rgba(20, 22, 26, 0.16);
+    }
+    .card-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+    .card:hover .card-plate img {
+      transform: scale(1.025);
+    }
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(20, 22, 26, 0.86);
+      border: 1px solid rgba(241, 237, 226, 0.2);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 4px 8px;
+    }
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .card-series {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--stamp);
+      font-weight: 600;
+    }
+    .card-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .card-foot {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .carriers { color: var(--ink-muted); }
+    .shop-link {
+      color: var(--ink);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .shop-link:hover { color: var(--stamp); }
+
+    /* Studio / Colophon */
+    .colophon {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+      background: var(--paper-light);
+      border: 1.5px solid var(--ink);
+      padding: 36px;
+    }
+    .colophon h3 {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stamp);
+      margin-bottom: 12px;
+    }
+    .colophon p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .store-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .store-list a {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .store-list a:hover {
+      border-color: var(--ink);
+      color: var(--stamp);
+    }
+
+    footer {
+      max-width: 1240px;
+      margin: 48px auto 0;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(14, 16, 20, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-panel {
+      max-width: 960px;
+      width: 100%;
+      background: var(--paper-light);
+      border: 1.5px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      overflow: hidden;
+      max-height: 90vh;
+    }
+    .lightbox-img-wrap {
+      background: var(--plate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+    }
+    .lightbox-info {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow-y: auto;
+    }
+    .lightbox-close {
+      align-self: flex-end;
+      background: none;
+      border: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { border-color: var(--ink); }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; border-bottom: 4px solid var(--stamp); padding: 38px 28px; }
+      .hero-right { padding: 30px 28px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .colophon { grid-template-columns: 1fr; }
+      .lightbox-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-mark" href="#top">
+        <img src="assets/windfall_avatar.png" alt="Windfall Press monogram" />
+        <div>
+          <span class="brand-name">Windfall Press.</span>
+          <span class="brand-code">Archive 01 // Independent Studio</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#archive">Archive</a>
+        <a href="#colophon">Studio</a>
+        <a class="nav-cta" href="https://www.teepublic.com/user/windfallpress" target="_blank" rel="noopener">Shop Storefront ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero-wrap">
+      <section class="hero" aria-label="Windfall Press introduction">
+        <div class="hero-left">
+          <div>
+            <div class="hero-kicker">
+              <span class="hero-dot"></span>
+              <span>Dept. of Quiet Complaints // Archive 01</span>
+            </div>
+            <div class="hero-title-row">
+              <span class="stamp-badge">Officially Unimpressed</span>
+              <h1>Windfall Press.</h1>
+            </div>
+          </div>
+          <p class="hero-lead">
+            Dry goods for people who have read too many emails and not enough books.
+            Independent Swiss-grid typography, deadpan signage, and monochrome fauna plates.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#archive">Browse Archive (11)</a>
+            <a class="btn btn-ghost" href="https://www.teepublic.com/user/windfallpress" target="_blank" rel="noopener">TeePublic Shop ↗</a>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div>
+            <div class="manifest-head">
+              <span>Daily Manifest</span>
+              <span class="manifest-ref">Ref. 02:47 AM</span>
+            </div>
+            <ul class="manifest-list" style="margin-top: 22px;">
+              <li><span class="chk done">✓</span><span>READS ONE MORE CHAPTER</span></li>
+              <li><span class="chk done">✓</span><span>DECLINES MEETINGS IN SPIRIT</span></li>
+              <li><span class="chk done">✓</span><span>NEEDS COFFEE BEFORE TALKING</span></li>
+              <li><span class="chk"></span><span class="struck">GOING OUTSIDE TODAY</span></li>
+            </ul>
+          </div>
+
+          <div class="manifest-meta">
+            <div>
+              <span>Edition</span>
+              <strong>Archive 01 · 11 Works</strong>
+            </div>
+            <div>
+              <span>Production</span>
+              <strong>300 DPI Dark Plates</strong>
+            </div>
+            <div>
+              <span>Fulfillment</span>
+              <strong>Shipped Worldwide</strong>
+            </div>
+            <div>
+              <span>Policy</span>
+              <strong>No Meetings</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <section class="section" id="archive">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Catalog Index // 2026</div>
+          <h2>Published Plates</h2>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter archive by series">
+          <button class="filter-btn active" data-filter="all" type="button">All (11)</button>
+          <button class="filter-btn" data-filter="B" type="button">Literary &amp; Coffee (4)</button>
+          <button class="filter-btn" data-filter="C" type="button">Office &amp; Introvert (4)</button>
+          <button class="filter-btn" data-filter="D" type="button">Fauna Field Notes (3)</button>
+        </div>
+      </div>
+
+      <div class="grid" id="catalog-grid"></div>
+    </section>
+
+    <section class="section" id="colophon">
+      <div class="colophon">
+        <div>
+          <h3>Studio Note</h3>
+          <p>
+            Windfall Press is an independent graphic and typography practice producing restrained,
+            high-contrast print editions for dark apparel, ceramic mugs, stationery, and wall art.
+            Every plate is drawn in-house at 300 DPI with archival bone-ivory ink over obsidian charcoal.
+          </p>
+        </div>
+        <div>
+          <h3>Print Standards</h3>
+          <p>
+            No cheesy clip art, no loud gradients, and no illegible light-on-light printouts.
+            Each release is proofed for legibility at arm's length and calibrated specifically for dark garment fabrics.
+          </p>
+        </div>
+        <div>
+          <h3>Official Storefronts</h3>
+          <ul class="store-list">
+            <li>
+              <a href="https://www.teepublic.com/user/windfallpress" target="_blank" rel="noopener">
+                <span>TeePublic · WindfallPress</span>
+                <span>11 Works ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.redbubble.com/people/WindfallPress/shop" target="_blank" rel="noopener">
+                <span>Redbubble · WindfallPress</span>
+                <span>Portfolio ↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Windfall Press · Original Works</span>
+    <span>Archive 01 · Obsidian &amp; Ivory Print Editions</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview">
+    <div class="lightbox-panel">
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <button class="lightbox-close" id="lb-close" type="button">Close [ESC]</button>
+          <div class="card-series" id="lb-meta" style="margin-top: 14px;"></div>
+          <h3 class="card-title" id="lb-title" style="font-size: 26px; margin-top: 8px;"></h3>
+          <p class="card-desc" id="lb-desc" style="margin-top: 14px; font-size: 15px;"></p>
+        </div>
+        <div>
+          <div style="font-family: var(--mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;" id="lb-carriers"></div>
+          <a class="btn btn-primary" id="lb-link" href="#" target="_blank" rel="noopener" style="background: var(--ink); color: var(--paper); border-color: var(--ink); width: 100%; justify-content: center;">
+            View on TeePublic ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WORKS = [
+      {
+        code: 'B01',
+        series: 'B',
+        seriesLabel: 'Literary & Coffee',
+        title: 'My TBR Pile Is Quietly Judging Me',
+        desc: 'Clean editorial typography for avid readers whose unread bookshelf keeps growing faster than they can read.',
+        carriers: 'Tee · Mug · Tote',
+        img: 'assets/B01.webp',
+        url: 'https://www.teepublic.com/t-shirt/103136329-my-tbr-pile-is-quietly-judging-me-minimalist-book-'
+      },
+      {
+        code: 'B02',
+        series: 'B',
+        seriesLabel: 'Literary & Coffee',
+        title: 'Buying Books and Reading Books Are Two Separate Hobbies',
+        desc: 'Swiss-grid minimalist typography celebrating the universal truth every book collector knows.',
+        carriers: 'Tee · Mug',
+        img: 'assets/B02.webp',
+        url: 'https://www.teepublic.com/t-shirt/103136330-buying-books-and-reading-books-are-two-separate-ho'
+      },
+      {
+        code: 'B03',
+        series: 'B',
+        seriesLabel: 'Literary & Coffee',
+        title: 'Caution: Conversation Before Coffee',
+        desc: 'Deadpan industrial warning label design for people who strictly require caffeine before human interaction.',
+        carriers: 'Mug · Tee',
+        img: 'assets/B03.webp',
+        url: 'https://www.teepublic.com/t-shirt/103136335-caution-conversation-before-coffee-industrial-warn'
+      },
+      {
+        code: 'B04',
+        series: 'B',
+        seriesLabel: 'Literary & Coffee',
+        title: 'Just One More Chapter · 02:47 AM',
+        desc: 'For anyone who promised to sleep at eleven and somehow reached three in the morning.',
+        carriers: 'Mug · Tee · Hoodie',
+        img: 'assets/B04.webp',
+        url: 'https://www.teepublic.com/t-shirt/103136336-just-one-more-chapter-247-am-late-night-reader'
+      },
+      {
+        code: 'C01',
+        series: 'C',
+        seriesLabel: 'Office & Introvert',
+        title: 'This Meeting Could Have Been a Two-Line Email',
+        desc: 'A clean, deadpan tribute to every unnecessary corporate sync on your calendar.',
+        carriers: 'Mug · Tee',
+        img: 'assets/C01.webp',
+        url: 'https://www.teepublic.com/t-shirt/103136337-this-meeting-could-have-been-a-two-line-email-mini'
+      },
+      {
+        code: 'C02',
+        series: 'C',
+        seriesLabel: 'Office & Introvert',
+        title: 'Night Shift Crew · Circadian Rhythm Not Found',
+        desc: 'Built for ICU nurses, ER staff, hospital techs, and nocturnal shift workers running on dark roast and quiet determination.',
+        carriers: 'Mug · Tee · Sticker',
+        img: 'assets/C02.webp',
+        url: 'https://www.teepublic.com/t-shirt/103183619-night-shift-crew-circadian-rhythm-not-found-funny-'
+      },
+      {
+        code: 'C03',
+        series: 'C',
+        seriesLabel: 'Office & Introvert',
+        title: 'Status: It Works on My Machine [Ticket Closed]',
+        desc: 'Clean system-status badge aesthetic for software engineers, DevOps, and sysadmins who have heard it all.',
+        carriers: 'Tee · Mug · Sticker',
+        img: 'assets/C03.webp',
+        url: 'https://www.teepublic.com/t-shirt/103136338-status-it-works-on-my-machine-ticket-closed-develo'
+      },
+      {
+        code: 'C04',
+        series: 'C',
+        seriesLabel: 'Office & Introvert',
+        title: 'Certified Indoor Person · Vintage Inspection Stamp',
+        desc: 'An official-looking seal of approval for proud homebodies, introverts, and people whose favorite weekend plan is staying inside.',
+        carriers: 'Tee · Mug · Sticker',
+        img: 'assets/C04.webp',
+        url: 'https://www.teepublic.com/t-shirt/103183786-certified-indoor-person-vintage-stamp-introvert-hu'
+      },
+      {
+        code: 'D01',
+        series: 'D',
+        seriesLabel: 'Fauna Field Notes',
+        title: 'The Void Demands Dinner · Black Cat Eyes',
+        desc: 'Minimalist dark illustration capturing the unmistakable stare of a hungry black cat at dusk.',
+        carriers: 'Tee · Mug · Print',
+        img: 'assets/D01.webp',
+        url: 'https://www.teepublic.com/t-shirt/103183852-the-void-demands-dinner-minimalist-black-cat-eyes'
+      },
+      {
+        code: 'D02',
+        series: 'D',
+        seriesLabel: 'Fauna Field Notes',
+        title: 'Dachshund Anatomy · Technical Patent Blueprint',
+        desc: 'Mock engineering schematic diagramming the highly questionable proportions and stubborn engineering of the classic Dachshund.',
+        carriers: 'Tee · Mug · Print',
+        img: 'assets/D02.webp',
+        url: 'https://www.teepublic.com/t-shirt/103183904-dachshund-anatomy-technical-patent-blueprint-funny'
+      },
+      {
+        code: 'D04',
+        series: 'D',
+        seriesLabel: 'Fauna Field Notes',
+        title: 'Bernese Mountain Dog · Minimalist Woodcut',
+        desc: 'Clean minimalist illustration paired with an honest field note for anyone sharing a home and wardrobe with a Bernese Mountain Dog.',
+        carriers: 'Mug · Tee',
+        img: 'assets/D04.webp',
+        url: 'https://www.teepublic.com/t-shirt/103183930-bernese-mountain-dog-minimalist-woodcut-funny-dog-'
+      }
+    ];
+
+    const grid = document.getElementById('catalog-grid');
+    const lb = document.getElementById('lightbox');
+
+    function openLightbox(work) {
+      document.getElementById('lb-img').src = work.img;
+      document.getElementById('lb-img').alt = work.title;
+      document.getElementById('lb-meta').textContent = `ARCHIVE ${work.code} // ${work.seriesLabel}`;
+      document.getElementById('lb-title').textContent = work.title;
+      document.getElementById('lb-desc').textContent = work.desc;
+      document.getElementById('lb-carriers').textContent = `Available Formats: ${work.carriers}`;
+      document.getElementById('lb-link').href = work.url;
+      lb.classList.add('open');
+    }
+
+    function renderGrid(filter) {
+      const items = filter === 'all' ? WORKS : WORKS.filter(w => w.series === filter);
+      grid.innerHTML = '';
+      items.forEach(work => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-plate" role="button" tabindex="0" aria-label="Preview ${work.title}">
+            <span class="card-tag">WF-${work.code}</span>
+            <img src="${work.img}" alt="${work.title}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <span class="card-series">${work.seriesLabel}</span>
+            <h3 class="card-title">${work.title}</h3>
+            <p class="card-desc">${work.desc}</p>
+            <div class="card-foot">
+              <span class="carriers">${work.carriers}</span>
+              <a class="shop-link" href="${work.url}" target="_blank" rel="noopener">TeePublic ↗</a>
+            </div>
+          </div>
+        `;
+        const plate = card.querySelector('.card-plate');
+        plate.addEventListener('click', () => openLightbox(work));
+        plate.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(work);
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    renderGrid('all');
+  </script>
+</body>
+</html>
