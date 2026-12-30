@@ -4,3 +4,5 @@ Official portfolio and catalog archive for **Windfall Press** (`Dept. of Quiet C
 
 - Live site: https://tanramisu.github.io/windfallpress/
 - Storefront: https://www.teepublic.com/user/windfallpress
+
+Engineering conventions: [Motherland engineering and language rules](https://github.com/Tanramisu/Motherland/blob/main/docs/language-rules.md) · [repository-specific agent rules](AGENTS.md).
